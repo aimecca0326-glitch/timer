@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="description" content="5분 타이머 앱">
+  <title>타이머</title>
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiNW1pbuirpOyAlOuMgCIsInNob3J0X25hbWUiOiLtirDpgJ0iLCJkZXNjcmlwdGlvbiI6IjXmn73moIXrjIAtIHNpbXBsZSBhbmQgYmVhdXRpZnVsIDUgbWludXRlIHRpbWVyIiwiYWN0aW9ucyI6W3sidXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwic2NvcGUiOiIuIn1dLCJzdGFydF91cmwiIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwidGhlbWVfY29sb3IiOiIjNjM2NmYxIiwiYmFja2dyb3VuZF9jb2xvciI6IiNmZmZmZmYiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0IiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtodG1sLDxzdmcgeHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDE5MiAxOTInPjxyZWN0IHdpZHRoPScxOTInIGhlaWdodD0nMTkyJyBmaWxsPScjNjM2NmYxJy8+PHRleHQgeD0nNTAlIiB5PSc1MCUnIGZvbnQtc2l6ZT0nODAn IGZvbnQtd2VpZ2h0PSdib2xkJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBkeT0nLjNlbScgZmlsbD0nd2hpdGUnPkFU3Y2k8L3RleHQ+PC9zdmc+Iiwic2l6ZXMiOiIxOTJ4MTkyIiwidHlwZSI6ImltYWdlL3N2Zyt4bWwifV19">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8f5ff 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .timer-container {
+      background: white;
+      border-radius: 40px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .timer-display {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 40px;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .timer-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 52px;
+      font-weight: 700;
+      color: #6366f1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 14px 24px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: white;
+      color: #374151;
+    }
+
+    button:hover {
+      border-color: #6366f1;
+      color: #6366f1;
+      background: #f3f4f6;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #6366f1;
+      color: white;
+      border-color: #6366f1;
+    }
+
+    .btn-primary:hover {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: white;
+    }
+
+    .btn-small {
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    .info {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-top: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: linear-gradient(135deg, #1e1b4b 0%, #2d1b69 100%);
+      }
+
+      .timer-container {
+        background: #1f2937;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .timer-text {
+        color: #818cf8;
+      }
+
+      button {
+        background: #374151;
+        color: #f3f4f6;
+        border-color: #4b5563;
+      }
+
+      button:hover {
+        border-color: #818cf8;
+        color: #818cf8;
+        background: #4b5563;
+      }
+
+      .btn-primary {
+        background: #818cf8;
+        color: #1f2937;
+        border-color: #818cf8;
+      }
+
+      .btn-primary:hover {
+        background: #6366f1;
+        border-color: #6366f1;
+      }
+
+      .info {
+        color: #6b7280;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="timer-container">
+    <div class="timer-display">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="#e5e7eb" stroke-width="4"/>
+        <circle id="progress-circle" cx="50" cy="50" r="45" fill="none" stroke="#6366f1" stroke-width="4" stroke-dasharray="282.7" stroke-dashoffset="282.7" stroke-linecap="round"/>
+      </svg>
+      <div class="timer-text" id="time-display">5:00</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-primary" id="start-btn">시작</button>
+      <button id="reset-btn">초기화</button>
+      <button class="btn-small" id="sound-btn" title="알림음">🔔</button>
+    </div>
+
+    <div class="info">
+      홈화면에 추가하면 앱으로 사용할 수 있습니다
+    </div>
+  </div>
+
+  <script>
+    let totalSeconds = 300;
+    let remainingSeconds = 300;
+    let isRunning = false;
+    let soundEnabled = true;
+    let timerInterval = null;
+
+    const timeDisplay = document.getElementById('time-display');
+    const progressCircle = document.getElementById('progress-circle');
+    const startBtn = document.getElementById('start-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const soundBtn = document.getElementById('sound-btn');
+    const circumference = 282.7;
+
+    function updateDisplay() {
+      const minutes = Math.floor(remainingSeconds / 60);
+      const seconds = remainingSeconds % 60;
+      timeDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+      const progress = (totalSeconds - remainingSeconds) / totalSeconds;
+      progressCircle.style.strokeDashoffset = circumference * (1 - progress);
+
+      if (remainingSeconds <= 30 && remainingSeconds > 0) {
+        progressCircle.style.stroke = '#ec4899';
+      } else if (remainingSeconds === 0) {
+        progressCircle.style.stroke = '#ef4444';
+      } else {
+        progressCircle.style.stroke = '#6366f1';
+      }
+    }
+
+    function playSound() {
+      if (!soundEnabled) return;
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+
+      osc.frequency.value = 800;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+      osc.start();
+      osc.stop(audioContext.currentTime + 0.5);
+    }
+
+    function tick() {
+      if (remainingSeconds > 0) {
+        remainingSeconds--;
+        updateDisplay();
+
+        if (remainingSeconds === 0) {
+          isRunning = false;
+          startBtn.textContent = '시작';
+          for (let i = 0; i < 3; i++) {
+            setTimeout(() => playSound(), i * 200);
+          }
+        }
+      }
+    }
+
+    startBtn.addEventListener('click', () => {
+      isRunning = !isRunning;
+      startBtn.textContent = isRunning ? '일시정지' : '시작';
+
+      if (isRunning) {
+        timerInterval = setInterval(tick, 1000);
+      } else {
+        clearInterval(timerInterval);
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      isRunning = false;
+      remainingSeconds = totalSeconds;
+      clearInterval(timerInterval);
+      startBtn.textContent = '시작';
+      updateDisplay();
+    });
+
+    soundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? '🔔' : '🔇';
+    });
+
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        self.addEventListener('install', (event) => {
+          event.waitUntil(caches.open('timer-cache-v1'));
+          self.skipWaiting();
+        });
+
+        self.addEventListener('activate', (event) => {
+          event.waitUntil(clients.claim());
+        });
+
+        self.addEventListener('fetch', (event) => {
+          event.respondWith(
+            caches.match(event.request).then((response) => {
+              return response || fetch(event.request);
+            })
+          );
+        });
+      `;
+
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(blob);
+
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>
